@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Верхний ветер. Фестиваль воздушных змеев</title>
+<meta name="description" content="Демо-сайт вымышленного фестиваля воздушных змеев: какой змей для какого ветра, программа дня и что взять с собой.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2460D8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232460D8'/%3E%3Cpath d='M16 3l9 11-9 15-9-15z' fill='%23FFD31A'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="kite-delta" stroke="#10224A" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M50 12 98 76 50 64 2 76Z" fill="#FFD31A"/>
+      <path d="M50 12 72 69.5 50 64 28 69.5Z" fill="#fff"/>
+      <path d="M50 12V64M21 51H79" fill="none"/>
+    </g>
+    <g id="kite-diamond" stroke="#10224A" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M50 6 86 40 50 96 14 40Z" fill="#E8412C"/>
+      <path d="M50 6 86 40H50ZM50 40V96L14 40Z" fill="#fff"/>
+      <path d="M50 6V96M14 40H86" fill="none"/>
+    </g>
+    <g id="kite-tail" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M50 96C38 112 62 124 50 140S62 168 50 184" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <path d="M43 114l14 8v-8l-14 8zM43 136l14 8v-8l-14 8zM43 158l14 8v-8l-14 8zM43 180l14 8v-8l-14 8z" fill="#FFD31A" stroke="#10224A" stroke-width="1.5"/>
+    </g>
+    <g id="kite-rokkaku" stroke="#10224A" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M50 4 88 26V72L50 96 12 72V26Z" fill="#fff"/>
+      <path d="M50 4V96M12 26H88M12 72H88" fill="none"/>
+      <circle cx="50" cy="49" r="17" fill="#10224A"/>
+    </g>
+    <g id="kite-box" stroke="#10224A" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M22 10V86M54 16V92M84 10V86" fill="none"/>
+      <path d="M22 10 54 16V40L22 34ZM22 62 54 68V92L22 86Z" fill="#2FD197"/>
+      <path d="M54 16 84 10V34L54 40ZM54 68 84 62V86L54 92Z" fill="#fff"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="hero" id="top" style="--wind:4">
+  <nav class="nav" aria-label="Разделы страницы">
+    <a href="#veter">Ветер</a>
+    <a href="#programma">Программа</a>
+    <a href="#s-soboy">С собой</a>
+  </nav>
+
+  <div class="hero__text">
+    <h1 class="hero__title">Верхний<br>ветер</h1>
+    <p class="hero__lead">Фестиваль воздушных змеев. 12 июня 2027, суббота, Сорочий луг. Вход свободный.</p>
+  </div>
+
+  <div class="wind">
+    <label class="wind__label" for="wind">Задайте ветер над полем</label>
+    <input class="slider" id="wind" data-wind-input type="range" min="0" max="12" step="0.5" value="4">
+    <output class="wind__out" id="wind-out" for="wind">4 м/с, слабый ветер, 3 балла по шкале Бофорта. Летят все четыре змея.</output>
+  </div>
+
+  <div class="sky" aria-hidden="true">
+    <svg class="sky__lines">
+      <path data-line="delta"/>
+      <path data-line="diamond"/>
+      <path data-line="rokkaku"/>
+      <path data-line="box"/>
+    </svg>
+    <div class="kite" data-kite="delta" style="--fx:26%;--fy:36%"><svg viewBox="0 0 100 100"><use href="#kite-delta"/></svg></div>
+    <div class="kite" data-kite="diamond" style="--fx:47%;--fy:15%"><svg viewBox="0 0 100 100"><use href="#kite-tail"/><use href="#kite-diamond"/></svg></div>
+    <div class="kite" data-kite="rokkaku" style="--fx:67%;--fy:42%"><svg viewBox="0 0 100 100"><use href="#kite-rokkaku"/></svg></div>
+    <div class="kite" data-kite="box" style="--fx:86%;--fy:13%"><svg viewBox="0 0 100 100"><use href="#kite-box"/></svg></div>
+    <ul class="sky__labels">
+      <li style="--ax:.12">дельта</li>
+      <li style="--ax:.34">ромб</li>
+      <li style="--ax:.56">роккаку</li>
+      <li style="--ax:.78">коробчатый</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="veter">
+    <div class="wrap">
+      <h2>Какому змею какой ветер</h2>
+      <p class="intro">У каждого змея свой диапазон ветра. Здесь примерные границы для четырёх классических конструкций, у конкретной модели они могут отличаться.</p>
+
+      <div class="ranges" style="--wind:4">
+        <div class="ranges__row ranges__control">
+          <label class="ranges__label" for="wind-chart">Ветер <span data-wind-value>4</span> м/с</label>
+          <input class="slider" id="wind-chart" data-wind-input type="range" min="0" max="12" step="0.5" value="4">
+        </div>
+        <div class="ranges__row ranges__axis" aria-hidden="true">
+          <div class="axis">
+            <span style="--at:0">0</span><span style="--at:2">2</span><span style="--at:4">4</span><span style="--at:6">6</span><span style="--at:8">8</span><span style="--at:10">10</span><span style="--at:12">12</span>
+          </div>
+          <span class="axis__unit">м/с</span>
+        </div>
+
+        <ul class="ranges__list">
+          <li class="ranges__row range" data-kite="delta" data-state="fly" style="--from:2;--to:7;--c:#FFD31A">
+            <svg class="range__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#kite-delta"/></svg>
+            <div class="range__text">
+              <h3>Дельта</h3>
+              <p>Треугольное крыло. Взлетает при самом лёгком ветре, хороший первый змей.</p>
+            </div>
+            <div class="range__track"><span class="range__bar"></span></div>
+            <p class="range__meta">2–7 м/с <span class="range__state">летит</span></p>
+          </li>
+          <li class="ranges__row range" data-kite="diamond" data-state="fly" style="--from:3;--to:7;--c:#E8412C">
+            <svg class="range__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#kite-diamond"/></svg>
+            <div class="range__text">
+              <h3>Ромб</h3>
+              <p>Классика на двух рейках. Без хвоста его закручивает, поэтому хвост обязателен.</p>
+            </div>
+            <div class="range__track"><span class="range__bar"></span></div>
+            <p class="range__meta">3–7 м/с <span class="range__state">летит</span></p>
+          </li>
+          <li class="ranges__row range" data-kite="rokkaku" data-state="fly" style="--from:3;--to:9;--c:#fff">
+            <svg class="range__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#kite-rokkaku"/></svg>
+            <div class="range__text">
+              <h3>Роккаку</h3>
+              <p>Японский шестиугольник. Устойчивый и послушный, на таких ведут воздушные бои.</p>
+            </div>
+            <div class="range__track"><span class="range__bar"></span></div>
+            <p class="range__meta">3–9 м/с <span class="range__state">летит</span></p>
+          </li>
+          <li class="ranges__row range" data-kite="box" data-state="fly" style="--from:4;--to:11;--c:#2FD197">
+            <svg class="range__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#kite-box"/></svg>
+            <div class="range__text">
+              <h3>Коробчатый</h3>
+              <p>Две секции ткани на каркасе. Тяжелее остальных, зато держится на сильном ветре.</p>
+            </div>
+            <div class="range__track"><span class="range__bar"></span></div>
+            <p class="range__meta">4–11 м/с <span class="range__state">летит</span></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--haze" id="programma">
+    <div class="wrap">
+      <h2>Программа дня</h2>
+      <ol class="program">
+        <li>
+          <time datetime="2027-06-12T10:00">10:00</time>
+          <div>
+            <h3>Поле открывается</h3>
+            <p>Размечаем площадки и раздаём схему поля. Прокат змеев работает до заката.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2027-06-12T11:00">11:00</time>
+          <div>
+            <h3>Мастерская «Ромб за сорок минут»</h3>
+            <p>Собираем змея из двух реек, бумаги и шпагата. С шести лет, материалы дадим.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2027-06-12T12:30">12:30</time>
+          <div>
+            <h3>Общий запуск</h3>
+            <p>Все змеи поднимаются одновременно. Своего нет? Возьмите прокатного.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2027-06-12T14:00">14:00</time>
+          <div>
+            <h3>Бои роккаку</h3>
+            <p>Команды по трое. Нужно посадить змея соперника или срезать его леер своим.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2027-06-12T16:30">16:30</time>
+          <div>
+            <h3>Большие змеи</h3>
+            <p>Надувные змеи длиной до двадцати метров. Лучше всего их видно с холма у входа.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2027-06-12T18:00">18:00</time>
+          <div>
+            <h3>Конкурс самоделок</h3>
+            <p>Судьи смотрят, как змей взлетает и держится ли он в небе пять минут.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2027-06-12T22:00">22:00</time>
+          <div>
+            <h3>Ночной запуск</h3>
+            <p>Змеи с гирляндами на леерах. На обратную дорогу возьмите фонарик.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="s-soboy">
+    <div class="wrap">
+      <h2>Что взять с собой</h2>
+      <div class="pair">
+        <div>
+          <h3>Пригодится</h3>
+          <ul class="ticks">
+            <li>Змей, если он у вас есть. Если нет, возьмите прокатного или соберите своего на мастерской в 11:00.</li>
+            <li>Перчатки. На сильном ветре леер режет ладони.</li>
+            <li>Кепка, тёмные очки и вода. Тени на лугу нет.</li>
+            <li>Плед, чтобы смотреть в небо лёжа.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Правила поля</h3>
+          <ul class="ticks">
+            <li>Не запускайте змея в грозу и рядом с проводами.</li>
+            <li>Стойте не ближе десяти шагов от соседа, иначе леера спутаются.</li>
+            <li>Упавшего змея поднимает хозяин. Чужой леер не трогайте.</li>
+            <li>Собак держите на поводке.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Это демо-сайт. Фестиваль, место и программа вымышлены.</p>
+  </div>
+</footer>
+
+</body>
+</html>
