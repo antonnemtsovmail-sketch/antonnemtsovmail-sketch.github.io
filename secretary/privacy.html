@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy: Secretary</title>
+  <meta name="description" content="What the Secretary calendar bot reads, where it keeps it and who else handles it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="./">Secretary</a>
+    <nav><a href="./">About Secretary</a></nav>
+  </header>
+
+  <main>
+    <h1>Privacy policy</h1>
+    <p class="note">Last updated on 1 December 2026.</p>
+
+    <h2>Who this covers</h2>
+    <p>Secretary is a Telegram bot that a private individual runs for their own use. It has a single user, its owner, and ignores messages from anyone else. It is not offered to the public.</p>
+
+    <h2>What Secretary accesses</h2>
+    <p>With the owner's consent, Secretary gets access to the owner's Google Calendar. It reads events and creates, changes and deletes them, including their Google Meet links.</p>
+    <p>It does not access Gmail, Google Drive, contacts or any other Google data.</p>
+
+    <h2>How the data is used</h2>
+    <p>Calendar data is used only to carry out the owner's requests:</p>
+    <ul>
+      <li>booking, moving and cancelling meetings;</li>
+      <li>checking for conflicts and finding free time;</li>
+      <li>sending reminders and the plan for the day or week.</li>
+    </ul>
+    <p>The data is not sold, not used for advertising or profiling, and not used to train AI models.</p>
+
+    <h2>Where the data is kept</h2>
+    <p>Secretary runs on a private server that its owner controls. The server keeps:</p>
+    <ul>
+      <li>the keys that give access to the calendar, in a file only the bot can read;</li>
+      <li>a cache of upcoming events, which the bot needs for reminders;</li>
+      <li>unfinished dialogs and the owner's settings.</li>
+    </ul>
+    <p>Logs record technical events only: the type and length of a message, the name of the command and its result. They do not contain the text of messages or the details of events.</p>
+
+    <h2>Who else handles the data</h2>
+    <p>To do its work, Secretary passes some data to these services and to no one else:</p>
+    <dl class="handlers">
+      <div>
+        <dt>Google</dt>
+        <dd>Calendar events, through the Google Calendar API.</dd>
+      </div>
+      <div>
+        <dt>Telegram</dt>
+        <dd>Messages between the owner and the bot. The bot's replies include event details.</dd>
+      </div>
+      <div>
+        <dt>Speech recognition, currently Groq</dt>
+        <dd>The audio of the owner's voice messages, to turn it into text.</dd>
+      </div>
+      <div>
+        <dt>Language model, currently OpenAI</dt>
+        <dd>The text of the owner's phrase with today's date and time zone, to turn it into a command. The bot's own code reads and changes the calendar. Events are not sent to the model.</dd>
+      </div>
+      <div>
+        <dt>Zoom, if the owner turns it on</dt>
+        <dd>The title and time of a meeting, to create a Zoom link for it.</dd>
+      </div>
+    </dl>
+
+    <h2>Google API Services User Data Policy</h2>
+    <p>Secretary's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>Removing access and data</h2>
+    <p>The owner can remove Secretary's access at any time on the <a href="https://myaccount.google.com/permissions">third-party access page of their Google Account</a>. Stopping the bot and deleting its data folder on the server removes the cache, the dialogs and the settings.</p>
+
+    <h2>This website</h2>
+    <p>These pages are static and hosted on GitHub Pages. They set no cookies and use no analytics. The typeface is loaded from Google Fonts.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy go to <a href="https://github.com/antonnemtsovmail-sketch/antonnemtsovmail-sketch.github.io/issues">the issue tracker on GitHub</a>.</p>
+  </main>
+
+  <footer>
+    <p>Secretary is a personal project, not a public service.</p>
+  </footer>
+</body>
+</html>

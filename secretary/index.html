@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secretary: a personal calendar assistant</title>
+  <meta name="description" content="Secretary is a private Telegram bot that keeps its owner's Google Calendar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="./">Secretary</a>
+    <nav><a href="privacy.html">Privacy policy</a></nav>
+  </header>
+
+  <main>
+    <h1>A personal secretary that keeps one Google Calendar</h1>
+    <p class="lede">Secretary is a private Telegram bot. Its owner writes or says what should happen: book a meeting, move it, cancel it. The bot then does it in the owner's Google Calendar. It has one user, the person who runs it.</p>
+
+    <section aria-labelledby="day">
+      <h2 id="day">A day with Secretary</h2>
+      <p class="note">The owner talks to it in Russian. The phrases below are translated.</p>
+      <ol class="sheet">
+        <li>
+          <time datetime="08:00">08:00</time>
+          <div class="entry">
+            <p>Sends the plan for the day to Telegram: every meeting, in order.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="09:40">09:40</time>
+          <div class="entry">
+            <p class="said">“Call with the design team today at three.”</p>
+            <p><mark style="--i: 0">15:00 Call with the design team</mark> Booked, with a Google Meet link inside.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="14:00">14:00</time>
+          <div class="entry">
+            <p>Reminds that the call starts in an hour.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="16:20">16:20</time>
+          <div class="entry">
+            <p class="said">“Yoga every Monday and Friday for eight weeks.”</p>
+            <p><mark style="--i: 1">Yoga, Mondays and Fridays</mark> The whole series is booked in one go.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="18:05">18:05</time>
+          <div class="entry">
+            <p class="said">“When am I free on Friday?”</p>
+            <p>Replies with the free windows for that day.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="access">
+      <h2 id="access">What it can access</h2>
+      <p>Secretary asks for one permission: to see and edit its owner's Google Calendar. It uses that access only to do what the owner asks. The <a href="privacy.html">privacy policy</a> lists what is read, where it is kept and who else handles it.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Secretary is a personal project, not a public service. Questions go to <a href="https://github.com/antonnemtsovmail-sketch/antonnemtsovmail-sketch.github.io/issues">the issue tracker on GitHub</a>.</p>
+  </footer>
+</body>
+</html>

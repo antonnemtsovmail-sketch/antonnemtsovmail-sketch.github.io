@@ -1,0 +1,226 @@
+:root {
+  --paper: #e8edf2;
+  --sheet: #f7f9fb;
+  --ink: #14213d;
+  --muted: #55627a;
+  --rule: #c3cdd9;
+  --marker: #ffe45c;
+  --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --text: "Sofia Sans", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.55 var(--text);
+}
+
+.top,
+main,
+footer {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Header */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+
+.wordmark {
+  font: 800 1.75rem/1 var(--display);
+  text-decoration: none;
+}
+
+/* Type */
+
+h1 {
+  margin: 3rem 0 1.5rem;
+  font: 800 clamp(2.75rem, 10vw, 4.75rem) / 0.92 var(--display);
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 3.5rem 0 0.75rem;
+  font: 700 1.875rem/1.1 var(--display);
+}
+
+p,
+ul {
+  max-width: 38em;
+  margin: 0 0 1rem;
+}
+
+ul {
+  padding-left: 1.2em;
+}
+
+.lede {
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+
+.note {
+  color: var(--muted);
+}
+
+/* The planner sheet: one day, hour by hour */
+
+.sheet {
+  max-width: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--sheet);
+  border-top: 2px solid var(--ink);
+}
+
+.sheet li {
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sheet time {
+  padding: 0.85rem 0 0.85rem 1.25rem;
+  font: 700 1.75rem/1.25 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet .entry {
+  padding: 1rem 1.25rem 1rem 1rem;
+  border-left: 1px solid var(--rule);
+}
+
+.sheet p {
+  margin: 0;
+}
+
+.sheet p + p {
+  margin-top: 0.35rem;
+}
+
+.said {
+  font-style: italic;
+}
+
+mark {
+  margin-right: 0.35em;
+  padding: 0 0.3em;
+  border-radius: 0.15em 0.4em 0.2em 0.35em;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 100% 80%;
+  color: inherit;
+  font-weight: 600;
+  animation: swipe 0.5s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.3s + 0.4s);
+}
+
+@keyframes swipe {
+  from {
+    background-size: 0% 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mark {
+    animation: none;
+  }
+}
+
+/* Privacy policy: who handles what */
+
+.handlers {
+  margin: 1.25rem 0 1rem;
+  background: var(--sheet);
+  border-top: 2px solid var(--ink);
+}
+
+.handlers div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+
+.handlers dt {
+  padding: 0.85rem 0 0.85rem 1.25rem;
+  font-weight: 600;
+}
+
+.handlers dd {
+  margin: 0;
+  padding: 0.85rem 1.25rem 0.85rem 1rem;
+  border-left: 1px solid var(--rule);
+}
+
+/* Footer */
+
+footer {
+  margin-top: 4rem;
+  padding-block: 1.5rem 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 32rem) {
+  .sheet li {
+    grid-template-columns: 4rem 1fr;
+  }
+
+  .sheet time {
+    padding-left: 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  .sheet .entry {
+    padding-right: 0.75rem;
+  }
+
+  .handlers div {
+    grid-template-columns: 1fr;
+  }
+
+  .handlers dt {
+    padding: 0.85rem 1rem 0;
+  }
+
+  .handlers dd {
+    padding: 0.25rem 1rem 0.85rem;
+    border-left: 0;
+  }
+}
