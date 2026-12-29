@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Промпты из ролика: Reels с ИИ-аватаром — Антон Немцов</title>
+<meta name="description" content="Четыре промпта для Claude Code и Codex: защита от опасных команд, HeyGen и аватар, правила монтажа, сервер и бот-транскрибатор.">
+<link rel="canonical" href="https://antonnemtsovmail-sketch.github.io/prompts-reels/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antonnemtsovmail-sketch.github.io/prompts-reels/">
+<meta property="og:title" content="Промпты из ролика: Reels с ИИ-аватаром">
+<meta property="og:description" content="Откройте на компьютере, скопируйте промпт и вставьте его в Claude Code или Codex.">
+<style>
+:root {
+  --fog: #EDF1EE;
+  --sheet: #FFFFFF;
+  --ink: #12211E;
+  --bay: #0A5C50;
+  --bay-deep: #07473E;
+  --sun: #FFCF33;
+  --shore: #51625D;
+  --line: #C9D4CF;
+  --ui: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --read: "PT Serif", Charter, Cambria, Georgia, "Noto Serif", serif;
+  --measure: 46rem;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+a { color: var(--bay); text-underline-offset: 0.18em; }
+a:hover { color: var(--bay-deep); }
+
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--measure) + 2 * clamp(1.25rem, 5vw, 4rem));
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Полоса для телефона: страница нужна на компьютере */
+.handoff {
+  display: none;
+  background: var(--sun);
+  padding: 1.25rem clamp(1.25rem, 5vw, 4rem) 1.5rem;
+}
+.handoff-title { margin: 0 0 0.4rem; font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.handoff-text { margin: 0 0 1rem; font-size: 1.0625rem; max-width: 34rem; }
+.handoff .status { margin-top: 0.75rem; }
+@media (max-width: 47.5rem), (hover: none) and (pointer: coarse) {
+  .handoff { display: block; }
+}
+
+/* Верх страницы */
+.top { padding-top: clamp(2.5rem, 7vw, 5.5rem); padding-bottom: clamp(1.75rem, 4vw, 3rem); }
+.author { margin: 0 0 1.25rem; font-size: 1.0625rem; font-weight: 600; color: var(--bay); }
+h1 {
+  margin: 0;
+  max-width: 17ch;
+  font-size: clamp(2.125rem, 4.2vw + 1.1rem, 3.875rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.lead { margin: 1.5rem 0 0; max-width: 36rem; font-size: clamp(1.125rem, 0.6vw + 1rem, 1.3125rem); }
+.lead-second { margin-top: 0.75rem; color: var(--shore); }
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.steps li {
+  counter-increment: step;
+  padding: 1rem 1.25rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.steps li + li { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bay);
+}
+@media (max-width: 47.5rem) {
+  .steps { grid-template-columns: 1fr; }
+  .steps li { padding: 0.9rem 0 0.9rem 2.75rem; position: relative; border-bottom: 1px solid var(--line); }
+  .steps li + li { padding-left: 2.75rem; border-left: 0; }
+  .steps li::before { position: absolute; left: 0; top: 0.85rem; margin: 0; }
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 0.625rem;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.08s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn-copy { background: var(--bay); color: #fff; }
+.btn-copy:hover { background: var(--bay-deep); }
+.btn.is-done { transition: none; }
+.btn-copy.is-done { background: var(--sun); color: var(--ink); }
+.btn-line { background: transparent; color: var(--bay); border-color: var(--bay); }
+.btn-line:hover { background: var(--bay); color: #fff; }
+.btn-line.is-done { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #000; }
+.btn-plain {
+  min-height: 3rem;
+  padding: 0.7rem 0.25rem;
+  background: none;
+  border: 0;
+  color: var(--bay);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.btn-plain:hover { color: var(--bay-deep); }
+
+.status { margin: 0; min-height: 1.5em; font-size: 1rem; font-weight: 600; color: var(--bay-deep); }
+.status.is-error { color: #9B2C12; }
+
+/* Текст промпта */
+.prompt {
+  margin: 0;
+  font-family: var(--read);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+/* Простой промпт: рамка как поле ввода помощника */
+.field {
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.field-head { padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem) 0; }
+.field-head h2 { margin: 0; font-size: 1.625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.field-head p { margin: 0.5rem 0 0; max-width: 38rem; }
+.field-head p + p { color: var(--shore); }
+.peek { position: relative; margin-top: 1.25rem; padding: 0 clamp(1.25rem, 3vw, 2rem); }
+.peek .prompt { min-height: 13.5em; max-height: 13.5em; overflow: hidden; }
+.peek::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 6.5em;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--sheet));
+  pointer-events: none;
+}
+.peek.is-open .prompt { min-height: 0; max-height: none; }
+.peek.is-open::after { display: none; }
+.field-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 1rem clamp(1.25rem, 3vw, 2rem) 1.25rem;
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+}
+.field-status { padding: 0 clamp(1.25rem, 3vw, 2rem) 1rem; }
+.field-status:empty { display: none; }
+
+/* Три промпта «как у меня» */
+.more { padding-top: clamp(3rem, 8vw, 5.5rem); }
+.more > h2 { margin: 0; font-size: clamp(1.625rem, 1.6vw + 1.2rem, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.012em; }
+.more > p { margin: 0.75rem 0 0; max-width: 36rem; color: var(--shore); }
+.rows { margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
+.row { border-top: 1px solid var(--line); padding: 1.5rem 0; }
+.row-main { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem 2rem; align-items: start; }
+.row h3 { margin: 0; font-size: 1.3125rem; font-weight: 700; line-height: 1.2; }
+.row-text p { margin: 0.4rem 0 0; max-width: 34rem; }
+.row-text .needs { color: var(--shore); font-size: 1rem; }
+.row .status { margin-top: 0.6rem; }
+.row .status:empty { display: none; }
+.row details { margin-top: 0.5rem; }
+.row summary {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--bay);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  list-style: none;
+}
+.row summary::-webkit-details-marker { display: none; }
+.row summary:hover { color: var(--bay-deep); }
+.row details[open] summary .when-closed, .row details:not([open]) summary .when-open { display: none; }
+.row details .prompt {
+  margin-top: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+@media (max-width: 47.5rem) {
+  .row-main { grid-template-columns: 1fr; }
+  .row-main .btn { justify-self: start; }
+}
+
+/* Низ */
+.notes { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); color: var(--shore); font-size: 1rem; }
+.notes p { margin: 0 0 0.6rem; max-width: 40rem; }
+.bottom { background: var(--ink); color: #fff; padding-block: clamp(2.5rem, 7vw, 4.5rem); }
+.bottom h2 { margin: 0; max-width: 22ch; font-size: clamp(1.625rem, 1.6vw + 1.2rem, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.012em; }
+.bottom p { margin: 0.9rem 0 0; max-width: 34rem; color: #D5DEDA; }
+.bottom .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
+.btn-sun { background: var(--sun); color: var(--ink); }
+.btn-sun:hover { background: #FFDC66; }
+.bottom .phone { margin: 0; color: #fff; font-size: 1.125rem; font-weight: 600; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<aside class="handoff" aria-label="Страница для компьютера">
+  <p class="handoff-title">Эта страница нужна на компьютере</p>
+  <p class="handoff-text">Промпт вставляется в Claude Code или Codex, а они работают на компьютере. Перешлите ссылку себе и откройте её там.</p>
+  <button type="button" class="btn btn-ink" id="share-link">Переслать ссылку себе</button>
+  <p class="status" id="share-status" role="status" aria-live="polite"></p>
+</aside>
+
+<header class="top wrap">
+  <p class="author">Антон Немцов</p>
+  <h1>Промпты, с которыми я экономлю 4,5&nbsp;часа на&nbsp;одном Reels</h1>
+  <p class="lead">Скопируйте промпт и вставьте его в Claude Code или Codex. Помощник сам проведёт вас по шагам и спросит, когда нужно ваше решение.</p>
+  <p class="lead lead-second">Здесь четыре промпта: один простой, чтобы начать, и три больших для отдельных задач. У каждого написано, для чего он.</p>
+  <ol class="steps">
+    <li>Откройте на компьютере <a href="https://code.claude.com/docs">Claude Code</a> или <a href="https://developers.openai.com/codex">Codex</a>.</li>
+    <li>Нажмите «Скопировать промпт».</li>
+    <li>Вставьте его в окно помощника и отправьте.</li>
+  </ol>
+</header>
+
+<main>
+  <section class="wrap" aria-labelledby="p0-title">
+    <div class="field">
+      <div class="field-head">
+        <h2 id="p0-title">Простой промпт</h2>
+        <p>Для тех, кто хочет начать. Помощник настроит ваш компьютер так, чтобы работала та же цепочка, что в ролике: вы даёте запись разговора, он предлагает сценарии, аватар в HeyGen озвучивает выбранный, и помощник монтирует Reels с субтитрами по вашим правилам.</p>
+        <p>Сервер не нужен. Для пробы хватит бесплатного тарифа HeyGen. <a href="prompt-prostoy.txt">Текстовый файл</a>.</p>
+      </div>
+      <div class="peek" id="p0-peek">
+        <pre class="prompt" id="p0-text" data-src="prompt-prostoy.txt"></pre>
+      </div>
+      <div class="field-bar">
+        <button type="button" class="btn btn-copy" data-copy="p0-text" data-status="p0-status" disabled>Скопировать промпт</button>
+        <button type="button" class="btn-plain" data-peek="p0-peek" aria-expanded="false">Показать целиком</button>
+      </div>
+      <p class="status field-status" id="p0-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="more wrap" aria-labelledby="more-title">
+    <h2 id="more-title">Три больших промпта для других задач</h2>
+    <p>Это не продолжение простого промпта, а три отдельные задачи: так всё устроено у меня. Каждый рассчитан на несколько вечеров. Берите тот, который нужен вам.</p>
+
+    <div class="rows">
+      <article class="row">
+        <div class="row-main">
+          <div class="row-text">
+            <h3>Рабочая среда и сервер</h3>
+            <p>Если хотите, чтобы помощники работали по вашим правилам, а ваши боты и сайты жили на своём сервере круглые сутки. Помощник настроит Claude Code и Codex, поможет арендовать сервер и поставит на него OpenClaw с входом по подписке ChatGPT.</p>
+            <p class="needs">Платное: сервер от 6 долларов в месяц и подписка ChatGPT. <a href="prompt-server.txt">Текстовый файл</a>.</p>
+          </div>
+          <button type="button" class="btn btn-line" data-copy="p1-text" data-status="p1-status" disabled>Скопировать промпт</button>
+        </div>
+        <p class="status" id="p1-status" role="status" aria-live="polite"></p>
+        <details id="p1-details">
+          <summary><span class="when-closed">Показать текст</span><span class="when-open">Скрыть текст</span></summary>
+          <pre class="prompt" id="p1-text" data-src="prompt-server.txt"></pre>
+        </details>
+      </article>
+
+      <article class="row">
+        <div class="row-main">
+          <div class="row-text">
+            <h3>Бот-транскрибатор</h3>
+            <p>Если хотите получать из записи разговора текст, резюме, чистовик, протокол и список задач. Помощник соберёт ваш собственный сайт и Telegram-бот, которые это делают.</p>
+            <p class="needs">Сначала нужен сервер из предыдущего промпта. Платное: распознавание речи и обработка текста. <a href="prompt-transcriber.txt">Текстовый файл</a>.</p>
+          </div>
+          <button type="button" class="btn btn-line" data-copy="p2-text" data-status="p2-status" disabled>Скопировать промпт</button>
+        </div>
+        <p class="status" id="p2-status" role="status" aria-live="polite"></p>
+        <details id="p2-details">
+          <summary><span class="when-closed">Показать текст</span><span class="when-open">Скрыть текст</span></summary>
+          <pre class="prompt" id="p2-text" data-src="prompt-transcriber.txt"></pre>
+        </details>
+      </article>
+
+      <article class="row">
+        <div class="row-main">
+          <div class="row-text">
+            <h3>HeyGen и аватар</h3>
+            <p>Если хотите подробно настроить аватар: свой образ из одной фотографии, копию своего голоса, настройки ролика, правила субтитров и монтажа. Это подробная версия того, что простой промпт делает коротко.</p>
+            <p class="needs">Для пробы хватит бесплатного тарифа HeyGen. <a href="prompt-heygen.txt">Текстовый файл</a>.</p>
+          </div>
+          <button type="button" class="btn btn-line" data-copy="p3-text" data-status="p3-status" disabled>Скопировать промпт</button>
+        </div>
+        <p class="status" id="p3-status" role="status" aria-live="polite"></p>
+        <details id="p3-details">
+          <summary><span class="when-closed">Показать текст</span><span class="when-open">Скрыть текст</span></summary>
+          <pre class="prompt" id="p3-text" data-src="prompt-heygen.txt"></pre>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="notes wrap" aria-label="Что важно знать">
+    <p>Помощник будет выполнять команды на вашем компьютере. Читайте, что он предлагает, и не соглашайтесь на то, чего не понимаете: спросите его, зачем это нужно.</p>
+    <p>Промпты проверены в декабре 2026 года. Программы и цены меняются, поэтому помощник сверяет шаги с официальными страницами.</p>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <h2>Хотите разобраться вместе со мной?</h2>
+    <p>Приходите на индивидуальный урок: пройдём эти шаги вдвоём и настроим всё под ваши задачи.</p>
+    <div class="contact">
+      <a class="btn btn-sun" href="https://wa.me/971585391065">Написать в WhatsApp</a>
+      <p class="phone">+971 58 539 10 65</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function byId(id) { return document.getElementById(id); }
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "0";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return fallbackCopy(text); }
+      );
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function say(el, message, isError) {
+    if (!el) { return; }
+    el.textContent = message;
+    el.classList.toggle("is-error", !!isError);
+  }
+
+  function selectAll(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  function setPeek(peek, open) {
+    peek.classList.toggle("is-open", open);
+    var button = document.querySelector('[data-peek="' + peek.id + '"]');
+    if (button) {
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.textContent = open ? "Свернуть" : "Показать целиком";
+    }
+  }
+
+  function openText(source) {
+    var details = source.closest("details");
+    if (details) { details.open = true; }
+    var peek = source.closest(".peek");
+    if (peek) { setPeek(peek, true); }
+  }
+
+  // Тексты промптов лежат рядом отдельными файлами: загружаем их сразу,
+  // чтобы кнопка копировала из памяти, без ожидания.
+  Array.prototype.forEach.call(document.querySelectorAll("pre[data-src]"), function (pre) {
+    var button = document.querySelector('[data-copy="' + pre.id + '"]');
+    var status = byId(button.getAttribute("data-status"));
+    fetch(pre.getAttribute("data-src"), { cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) { throw new Error(String(response.status)); }
+        return response.text();
+      })
+      .then(function (text) {
+        pre.textContent = text.replace(/\s+$/, "");
+        pre.setAttribute("data-ready", "");
+        button.disabled = false;
+      })
+      .catch(function () {
+        say(status, "Текст промпта не загрузился. Обновите страницу или откройте его по ссылке «Текстовый файл».", true);
+      });
+  });
+
+  document.addEventListener("click", function (event) {
+    var copyButton = event.target.closest("[data-copy]");
+    if (copyButton) {
+      var source = byId(copyButton.getAttribute("data-copy"));
+      if (!source.hasAttribute("data-ready")) { return; }
+      var status = byId(copyButton.getAttribute("data-status"));
+      var label = copyButton.getAttribute("data-label") || copyButton.textContent;
+      copyButton.setAttribute("data-label", label);
+      copyText(source.textContent).then(function (ok) {
+        if (ok) {
+          copyButton.classList.add("is-done");
+          copyButton.textContent = "Скопировано";
+          say(status, "Промпт скопирован. Вставьте его в Claude Code или Codex и отправьте.", false);
+          window.setTimeout(function () {
+            copyButton.classList.remove("is-done");
+            copyButton.textContent = label;
+          }, 4000);
+        } else {
+          openText(source);
+          selectAll(source);
+          say(status, "Не получилось скопировать. Текст ниже выделен целиком: скопируйте его вручную.", true);
+        }
+      });
+      return;
+    }
+
+    var peekButton = event.target.closest("[data-peek]");
+    if (peekButton) {
+      var peek = byId(peekButton.getAttribute("data-peek"));
+      setPeek(peek, !peek.classList.contains("is-open"));
+    }
+  });
+
+  var shareButton = byId("share-link");
+  if (shareButton) {
+    shareButton.addEventListener("click", function () {
+      var status = byId("share-status");
+      var url = window.location.href.split("#")[0];
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: url }).catch(function () {});
+        return;
+      }
+      copyText(url).then(function (ok) {
+        say(status, ok
+          ? "Ссылка скопирована. Отправьте её себе в заметки или в мессенджер."
+          : "Не получилось скопировать. Скопируйте адрес страницы из строки браузера.", !ok);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
