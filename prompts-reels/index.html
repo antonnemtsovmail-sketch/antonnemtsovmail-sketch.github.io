@@ -111,6 +111,17 @@ h1 {
   .steps li::before { position: absolute; left: 0; top: 0.85rem; margin: 0; }
 }
 
+/* Совет о модели */
+.models { margin-top: clamp(1.75rem, 4vw, 2.5rem); padding-top: 1rem; border-top: 1px solid var(--line); }
+.models h2 { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+.models dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem 2.5rem; margin: 0.6rem 0 0; }
+.models dt { font-size: 1.0625rem; font-weight: 600; color: var(--bay); }
+.models dd { margin: 0.2rem 0 0; font-size: 1.0625rem; line-height: 1.4; }
+.models p { margin: 0.9rem 0 0; max-width: 36rem; font-size: 1rem; color: var(--shore); }
+@media (max-width: 47.5rem) {
+  .models dl { grid-template-columns: 1fr; }
+}
+
 /* Кнопки */
 .btn {
   display: inline-flex;
@@ -277,6 +288,20 @@ h1 {
     <li>Нажмите «Скопировать промпт».</li>
     <li>Вставьте его в окно помощника и отправьте.</li>
   </ol>
+  <div class="models">
+    <h2>Какую модель включить</h2>
+    <dl>
+      <div>
+        <dt>Claude Code</dt>
+        <dd>Fable 5.2 с уровнем Max. Max действует до конца разговора: в каждом новом включайте его заново.</dd>
+      </div>
+      <div>
+        <dt>Codex</dt>
+        <dd>GPT-6.3 Astra с уровнем Extra High.</dd>
+      </div>
+    </dl>
+    <p>Это мой совет для такой работы. Как переключить модель, помощник объяснит в начале. Если этой модели в вашем тарифе нет, берите самую сильную из доступных.</p>
+  </div>
 </header>
 
 <main>
@@ -284,7 +309,7 @@ h1 {
     <div class="field">
       <div class="field-head">
         <h2 id="p0-title">Простой промпт</h2>
-        <p>Для тех, кто хочет начать. Помощник настроит ваш компьютер так, чтобы работала та же цепочка, что в ролике: вы даёте запись разговора, он предлагает сценарии, аватар в HeyGen озвучивает выбранный, и помощник монтирует Reels с субтитрами по вашим правилам.</p>
+        <p>Для тех, кто хочет начать. Помощник настроит ваш компьютер так, чтобы работала та же цепочка, что в ролике: вы даёте запись разговора или свой текст, он предлагает сценарии, аватар в HeyGen озвучивает выбранный, а помощник монтирует Reels с субтитрами и пишет тексты постов для Facebook и Instagram — по вашим правилам.</p>
         <p>Сервер не нужен. Для пробы хватит бесплатного тарифа HeyGen. <a href="prompt-prostoy.txt">Текстовый файл</a>.</p>
       </div>
       <div class="peek" id="p0-peek">
@@ -339,7 +364,7 @@ h1 {
         <div class="row-main">
           <div class="row-text">
             <h3>HeyGen и аватар</h3>
-            <p>Если хотите подробно настроить аватар: свой образ из одной фотографии, копию своего голоса, настройки ролика, правила субтитров и монтажа. Это подробная версия того, что простой промпт делает коротко.</p>
+            <p>Если хотите подробно настроить аватар: свой образ из одной фотографии, копию своего голоса, настройки ролика, правила субтитров, монтажа и текстов постов. Это подробная версия того, что простой промпт делает коротко.</p>
             <p class="needs">Для пробы хватит бесплатного тарифа HeyGen. <a href="prompt-heygen.txt">Текстовый файл</a>.</p>
           </div>
           <button type="button" class="btn btn-line" data-copy="p3-text" data-status="p3-status" disabled>Скопировать промпт</button>
