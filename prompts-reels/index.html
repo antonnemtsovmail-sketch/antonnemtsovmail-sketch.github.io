@@ -151,6 +151,8 @@ h1 {
 .btn-ink { background: var(--ink); color: #fff; }
 .btn-ink:hover { background: #000; }
 .btn-plain {
+  display: inline-flex;
+  align-items: center;
   min-height: 3rem;
   padding: 0.7rem 0.25rem;
   background: none;
@@ -220,36 +222,18 @@ h1 {
 .more > p { margin: 0.75rem 0 0; max-width: 36rem; color: var(--shore); }
 .rows { margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
 .row { border-top: 1px solid var(--line); padding: 1.5rem 0; }
-.row-main { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem 2rem; align-items: start; }
 .row h3 { margin: 0; font-size: 1.3125rem; font-weight: 700; line-height: 1.2; }
 .row-text p { margin: 0.4rem 0 0; max-width: 34rem; }
 .row-text .needs { color: var(--shore); font-size: 1rem; }
+.row-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 1rem; }
 .row .status { margin-top: 0.6rem; }
 .row .status:empty { display: none; }
-.row details { margin-top: 0.5rem; }
-.row summary {
-  display: inline-block;
-  padding: 0.5rem 0;
-  color: var(--bay);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-  list-style: none;
-}
-.row summary::-webkit-details-marker { display: none; }
-.row summary:hover { color: var(--bay-deep); }
-.row details[open] summary .when-closed, .row details:not([open]) summary .when-open { display: none; }
-.row details .prompt {
+.row-box .prompt {
   margin-top: 0.75rem;
   padding: clamp(1.25rem, 3vw, 1.75rem);
   background: var(--sheet);
   border: 1px solid var(--line);
   border-radius: 0.5rem;
-}
-@media (max-width: 47.5rem) {
-  .row-main { grid-template-columns: 1fr; }
-  .row-main .btn { justify-self: start; }
 }
 
 /* Низ */
@@ -310,7 +294,7 @@ h1 {
       <div class="field-head">
         <h2 id="p0-title">Простой промпт</h2>
         <p>Для тех, кто хочет начать. Помощник настроит ваш компьютер так, чтобы работала та же цепочка, что в ролике: вы даёте запись разговора или свой текст, он предлагает сценарии, аватар в HeyGen озвучивает выбранный, а помощник монтирует Reels с субтитрами и пишет тексты постов для Facebook и Instagram — по вашим правилам.</p>
-        <p>Сервер не нужен. Для пробы хватит бесплатного тарифа HeyGen. <a href="prompt-prostoy.txt">Текстовый файл</a>.</p>
+        <p>Сервер не нужен. Для пробы хватит бесплатного тарифа HeyGen.</p>
       </div>
       <div class="peek" id="p0-peek">
         <pre class="prompt" id="p0-text" data-src="prompt-prostoy.txt"></pre>
@@ -318,6 +302,7 @@ h1 {
       <div class="field-bar">
         <button type="button" class="btn btn-copy" data-copy="p0-text" data-status="p0-status" disabled>Скопировать промпт</button>
         <button type="button" class="btn-plain" data-peek="p0-peek" aria-expanded="false">Показать целиком</button>
+        <a class="btn-plain" href="prompt-prostoy.txt" download="Простой промпт.txt">Скачать текстовый файл</a>
       </div>
       <p class="status field-status" id="p0-status" role="status" aria-live="polite"></p>
     </div>
@@ -329,51 +314,54 @@ h1 {
 
     <div class="rows">
       <article class="row">
-        <div class="row-main">
-          <div class="row-text">
-            <h3>Рабочая среда и сервер</h3>
-            <p>Если хотите, чтобы помощники работали по вашим правилам, а ваши боты и сайты жили на своём сервере круглые сутки. Помощник настроит Claude Code и Codex, поможет арендовать сервер и поставит на него OpenClaw с входом по подписке ChatGPT.</p>
-            <p class="needs">Платное: сервер от 6 долларов в месяц и подписка ChatGPT. <a href="prompt-server.txt">Текстовый файл</a>.</p>
-          </div>
+        <div class="row-text">
+          <h3>Рабочая среда и сервер</h3>
+          <p>Если хотите, чтобы помощники работали по вашим правилам, а ваши боты и сайты жили на своём сервере круглые сутки. Помощник настроит Claude Code и Codex, поможет арендовать сервер и поставит на него OpenClaw с входом по подписке ChatGPT.</p>
+          <p class="needs">Платное: сервер от 6 долларов в месяц и подписка ChatGPT.</p>
+        </div>
+        <div class="row-bar">
           <button type="button" class="btn btn-line" data-copy="p1-text" data-status="p1-status" disabled>Скопировать промпт</button>
+          <button type="button" class="btn-plain" data-show="p1-box" aria-expanded="false" aria-controls="p1-box">Показать текст</button>
+          <a class="btn-plain" href="prompt-server.txt" download="Рабочая среда и сервер.txt">Скачать текстовый файл</a>
         </div>
         <p class="status" id="p1-status" role="status" aria-live="polite"></p>
-        <details id="p1-details">
-          <summary><span class="when-closed">Показать текст</span><span class="when-open">Скрыть текст</span></summary>
+        <div class="row-box" id="p1-box" hidden>
           <pre class="prompt" id="p1-text" data-src="prompt-server.txt"></pre>
-        </details>
+        </div>
       </article>
 
       <article class="row">
-        <div class="row-main">
-          <div class="row-text">
-            <h3>Бот-транскрибатор</h3>
-            <p>Если хотите получать из записи разговора текст, резюме, чистовик, протокол и список задач. Помощник соберёт ваш собственный сайт и Telegram-бот, которые это делают.</p>
-            <p class="needs">Сначала нужен сервер из предыдущего промпта. Платное: распознавание речи и обработка текста. <a href="prompt-transcriber.txt">Текстовый файл</a>.</p>
-          </div>
+        <div class="row-text">
+          <h3>Бот-транскрибатор</h3>
+          <p>Если хотите получать из записи разговора текст, резюме, чистовик, протокол и список задач. Помощник соберёт ваш собственный сайт и Telegram-бот, которые это делают.</p>
+          <p class="needs">Сначала нужен сервер из предыдущего промпта. Платное: распознавание речи и обработка текста.</p>
+        </div>
+        <div class="row-bar">
           <button type="button" class="btn btn-line" data-copy="p2-text" data-status="p2-status" disabled>Скопировать промпт</button>
+          <button type="button" class="btn-plain" data-show="p2-box" aria-expanded="false" aria-controls="p2-box">Показать текст</button>
+          <a class="btn-plain" href="prompt-transcriber.txt" download="Бот-транскрибатор.txt">Скачать текстовый файл</a>
         </div>
         <p class="status" id="p2-status" role="status" aria-live="polite"></p>
-        <details id="p2-details">
-          <summary><span class="when-closed">Показать текст</span><span class="when-open">Скрыть текст</span></summary>
+        <div class="row-box" id="p2-box" hidden>
           <pre class="prompt" id="p2-text" data-src="prompt-transcriber.txt"></pre>
-        </details>
+        </div>
       </article>
 
       <article class="row">
-        <div class="row-main">
-          <div class="row-text">
-            <h3>HeyGen и аватар</h3>
-            <p>Если хотите подробно настроить аватар: свой образ из одной фотографии, копию своего голоса, настройки ролика, правила субтитров, монтажа и текстов постов. Это подробная версия того, что простой промпт делает коротко.</p>
-            <p class="needs">Для пробы хватит бесплатного тарифа HeyGen. <a href="prompt-heygen.txt">Текстовый файл</a>.</p>
-          </div>
+        <div class="row-text">
+          <h3>HeyGen и аватар</h3>
+          <p>Если хотите подробно настроить аватар: свой образ из одной фотографии, копию своего голоса, настройки ролика, правила субтитров, монтажа и текстов постов. Это подробная версия того, что простой промпт делает коротко.</p>
+          <p class="needs">Для пробы хватит бесплатного тарифа HeyGen.</p>
+        </div>
+        <div class="row-bar">
           <button type="button" class="btn btn-line" data-copy="p3-text" data-status="p3-status" disabled>Скопировать промпт</button>
+          <button type="button" class="btn-plain" data-show="p3-box" aria-expanded="false" aria-controls="p3-box">Показать текст</button>
+          <a class="btn-plain" href="prompt-heygen.txt" download="HeyGen и аватар.txt">Скачать текстовый файл</a>
         </div>
         <p class="status" id="p3-status" role="status" aria-live="polite"></p>
-        <details id="p3-details">
-          <summary><span class="when-closed">Показать текст</span><span class="when-open">Скрыть текст</span></summary>
+        <div class="row-box" id="p3-box" hidden>
           <pre class="prompt" id="p3-text" data-src="prompt-heygen.txt"></pre>
-        </details>
+        </div>
       </article>
     </div>
   </section>
@@ -448,9 +436,18 @@ h1 {
     }
   }
 
+  function setBox(box, open) {
+    box.hidden = !open;
+    var button = document.querySelector('[data-show="' + box.id + '"]');
+    if (button) {
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.textContent = open ? "Скрыть текст" : "Показать текст";
+    }
+  }
+
   function openText(source) {
-    var details = source.closest("details");
-    if (details) { details.open = true; }
+    var box = source.closest(".row-box");
+    if (box) { setBox(box, true); }
     var peek = source.closest(".peek");
     if (peek) { setPeek(peek, true); }
   }
@@ -471,7 +468,7 @@ h1 {
         button.disabled = false;
       })
       .catch(function () {
-        say(status, "Текст промпта не загрузился. Обновите страницу или откройте его по ссылке «Текстовый файл».", true);
+        say(status, "Текст промпта не загрузился. Обновите страницу или нажмите «Скачать текстовый файл».", true);
       });
   });
 
@@ -505,6 +502,13 @@ h1 {
     if (peekButton) {
       var peek = byId(peekButton.getAttribute("data-peek"));
       setPeek(peek, !peek.classList.contains("is-open"));
+      return;
+    }
+
+    var showButton = event.target.closest("[data-show]");
+    if (showButton) {
+      var box = byId(showButton.getAttribute("data-show"));
+      setBox(box, box.hidden);
     }
   });
 
