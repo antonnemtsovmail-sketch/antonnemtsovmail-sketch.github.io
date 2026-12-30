@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шесть ИИ-ботов в Telegram: четыре способа создать таких же — Антон Немцов</title>
+<meta name="description" content="Шесть ИИ-ботов в Telegram и четыре способа создать таких же: собрать самим по моим промптам для Claude Code и Codex, заниматься со мной, пройти курс или заказать под ключ.">
+<link rel="canonical" href="https://antonnemtsovmail-sketch.github.io/prompts-bots/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antonnemtsovmail-sketch.github.io/prompts-bots/">
+<meta property="og:title" content="Шесть ИИ-ботов в Telegram: четыре способа создать таких же">
+<meta property="og:description" content="Собрать самим по моим промптам, заниматься со мной, пройти курс или заказать под ключ.">
+<style>
+:root {
+  --fog: #EDF1EE;
+  --sheet: #FFFFFF;
+  --ink: #12211E;
+  --bay: #0A5C50;
+  --bay-deep: #07473E;
+  --sun: #FFCF33;
+  --shore: #51625D;
+  --line: #C9D4CF;
+  --ui: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --read: "PT Serif", Charter, Cambria, Georgia, "Noto Serif", serif;
+  --measure: 46rem;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+a { color: var(--bay); text-underline-offset: 0.18em; }
+a:hover { color: var(--bay-deep); }
+
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--measure) + 2 * clamp(1.25rem, 5vw, 4rem));
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Полоса для телефона: страница нужна на компьютере */
+.handoff {
+  display: none;
+  background: var(--sun);
+  padding: 1.25rem clamp(1.25rem, 5vw, 4rem) 1.5rem;
+}
+.handoff-title { margin: 0 0 0.4rem; font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.handoff-text { margin: 0 0 1rem; font-size: 1.0625rem; max-width: 34rem; }
+.handoff .status { margin-top: 0.75rem; }
+@media (max-width: 47.5rem), (hover: none) and (pointer: coarse) {
+  .handoff { display: block; }
+}
+
+/* Верх страницы */
+.top { padding-top: clamp(2.5rem, 7vw, 5.5rem); padding-bottom: clamp(1.75rem, 4vw, 3rem); }
+.author { margin: 0 0 1.25rem; font-size: 1.0625rem; font-weight: 600; color: var(--bay); }
+h1 {
+  margin: 0;
+  max-width: 17ch;
+  font-size: clamp(2.125rem, 4.2vw + 1.1rem, 3.875rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.lead { margin: 1.5rem 0 0; max-width: 36rem; font-size: clamp(1.125rem, 0.6vw + 1rem, 1.3125rem); }
+.lead-second { margin-top: 0.75rem; color: var(--shore); }
+
+/* Рабочая среда и шесть ботов списком, как чаты в Telegram */
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--bay);
+  color: #fff;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.avatar-first { background: var(--sun); color: var(--ink); }
+.chats {
+  list-style: none;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+  padding: 0;
+  max-width: 36rem;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.chats a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.chats li + li a::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 5.25rem;
+  border-top: 1px solid var(--line);
+}
+.chats a:hover { background: var(--fog); color: var(--ink); }
+.chats a:focus-visible { outline-offset: -3px; border-radius: 0.75rem; }
+.chat-name { display: block; font-weight: 700; line-height: 1.25; }
+.chat-line { display: block; margin-top: 0.1rem; font-size: 1.0625rem; line-height: 1.35; color: var(--shore); }
+.chats a:hover .chat-name { text-decoration: underline; text-underline-offset: 0.18em; }
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.steps li {
+  counter-increment: step;
+  padding: 1rem 1.25rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.steps li + li { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bay);
+}
+@media (max-width: 47.5rem) {
+  .steps { grid-template-columns: 1fr; }
+  .steps li { padding: 0.9rem 0 0.9rem 2.75rem; position: relative; border-bottom: 1px solid var(--line); }
+  .steps li + li { padding-left: 2.75rem; border-left: 0; }
+  .steps li::before { position: absolute; left: 0; top: 0.85rem; margin: 0; }
+}
+
+/* Совет о модели */
+.models { margin-top: clamp(1.75rem, 4vw, 2.5rem); padding-top: 1rem; border-top: 1px solid var(--line); }
+.models h3 { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+.models dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem 2.5rem; margin: 0.6rem 0 0; }
+.models dt { font-size: 1.0625rem; font-weight: 600; color: var(--bay); }
+.models dd { margin: 0.2rem 0 0; font-size: 1.0625rem; line-height: 1.4; }
+.models p { margin: 0.9rem 0 0; max-width: 36rem; font-size: 1rem; color: var(--shore); }
+@media (max-width: 47.5rem) {
+  .models dl { grid-template-columns: 1fr; }
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 0.625rem;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.08s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn-copy { background: var(--bay); color: #fff; }
+.btn-copy:hover { background: var(--bay-deep); }
+.btn.is-done { transition: none; }
+.btn-copy.is-done { background: var(--sun); color: var(--ink); }
+.btn-line { background: transparent; color: var(--bay); border-color: var(--bay); }
+.btn-line:hover { background: var(--bay); color: #fff; }
+.btn-line.is-done { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #000; }
+.btn-plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.7rem 0.25rem;
+  background: none;
+  border: 0;
+  color: var(--bay);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.btn-plain:hover { color: var(--bay-deep); }
+
+.status { margin: 0; min-height: 1.5em; font-size: 1rem; font-weight: 600; color: var(--bay-deep); }
+.status.is-error { color: #9B2C12; }
+
+/* Текст промпта */
+.prompt {
+  margin: 0;
+  font-family: var(--read);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.prompt-box .prompt {
+  margin-top: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 1rem; }
+.bar + .status { margin-top: 0.6rem; }
+.bar + .status:empty { display: none; }
+
+/* Сначала рабочая среда: рамка как поле ввода ИИ-программы */
+.first {
+  scroll-margin-top: 1rem;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem) 1.25rem;
+}
+.first h2 { margin: 0; font-size: 1.625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.first p { margin: 0.5rem 0 0; max-width: 38rem; }
+.first .needs { color: var(--shore); font-size: 1rem; }
+.first .prompt-box .prompt { background: var(--fog); }
+
+/* Шесть ботов */
+.bots { padding-top: clamp(3rem, 8vw, 5.5rem); }
+.bots > h2 { margin: 0; font-size: clamp(1.625rem, 1.6vw + 1.2rem, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.012em; }
+.bots > p { margin: 0.75rem 0 0; max-width: 36rem; color: var(--shore); }
+.rows { margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
+.bot { border-top: 1px solid var(--line); padding: 1.5rem 0; scroll-margin-top: 0.5rem; }
+.bot-head { display: flex; align-items: center; gap: 0.9rem; }
+.bot-head .avatar { flex: none; width: 2.5rem; height: 2.5rem; font-size: 1.125rem; }
+.bot h3 { margin: 0; font-size: 1.3125rem; font-weight: 700; line-height: 1.2; }
+.bot-text p { margin: 0.6rem 0 0; max-width: 34rem; }
+.bot-text .needs { margin-top: 0.4rem; color: var(--shore); font-size: 1rem; }
+
+/* Низ */
+.notes { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); color: var(--shore); font-size: 1rem; }
+.notes p { margin: 0 0 0.6rem; max-width: 40rem; }
+.bottom { background: var(--ink); color: #fff; padding-block: clamp(2.5rem, 7vw, 4.5rem); }
+.bottom h2 { margin: 0; max-width: 22ch; font-size: clamp(1.625rem, 1.6vw + 1.2rem, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.012em; }
+.bottom p { margin: 0.9rem 0 0; max-width: 34rem; color: #D5DEDA; }
+.bottom .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
+.btn-sun { background: var(--sun); color: var(--ink); }
+.btn-sun:hover { background: #FFDC66; }
+.bottom .phone { margin: 0; color: #fff; font-size: 1.125rem; font-weight: 600; white-space: nowrap; }
+
+/* Четыре способа: нумерованный список с действием у каждого */
+.ways { padding-bottom: clamp(1rem, 3vw, 2rem); }
+.ways > h2, .prompts > h2 { margin: 0; font-size: clamp(1.625rem, 1.6vw + 1.2rem, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.012em; }
+.ways-list { list-style: none; counter-reset: way; margin: 1.5rem 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+.way {
+  counter-increment: way;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 18.25rem;
+  column-gap: 1rem;
+  align-items: start;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.way::before { content: counter(way); font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--bay); }
+.way h3 { margin: 0; font-size: 1.3125rem; font-weight: 700; line-height: 1.2; }
+.way p { margin: 0.4rem 0 0; max-width: 30rem; font-size: 1.0625rem; line-height: 1.45; }
+.way .btn { justify-self: stretch; margin-top: 0.15rem; white-space: nowrap; }
+.promo { padding: 0.05em 0.4em; background: var(--sun); border-radius: 0.3em; font-weight: 700; white-space: nowrap; }
+@media (max-width: 47.5rem) {
+  .way { grid-template-columns: 2.25rem 1fr; }
+  .way .btn { grid-column: 2; justify-self: start; margin-top: 0.9rem; white-space: normal; }
+}
+.prompts { padding-top: clamp(3rem, 8vw, 5.5rem); padding-bottom: clamp(1.75rem, 4vw, 3rem); scroll-margin-top: 0.5rem; }
+.prompts .lead { margin-top: 1rem; }
+.prompts .lead-second { margin-top: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<aside class="handoff" aria-label="Страница для компьютера">
+  <p class="handoff-title">Промпты нужны на компьютере</p>
+  <p class="handoff-text">Промпт вставляется в Claude Code или Codex, а они работают на компьютере. Перешлите ссылку себе и откройте её там. Написать мне и открыть курс можно и с телефона.</p>
+  <button type="button" class="btn btn-ink" id="share-link">Переслать ссылку себе</button>
+  <p class="status" id="share-status" role="status" aria-live="polite"></p>
+</aside>
+
+<header class="top wrap">
+  <p class="author">Антон Немцов</p>
+  <h1>Шесть ИИ-ботов в&nbsp;Telegram: соберите себе таких&nbsp;же</h1>
+  <p class="lead">Этими ботами я пользуюсь сам. Сделать таких же для себя можно четырьмя способами — выберите свой.</p>
+</header>
+
+<main>
+  <section class="ways wrap" aria-labelledby="ways-title">
+    <h2 id="ways-title">Четыре способа</h2>
+    <ol class="ways-list">
+      <li class="way">
+        <div>
+          <h3>Собрать самим по моим промптам</h3>
+          <p>Промпты лежат ниже на этой странице, они бесплатные. Вставляете промпт в Claude Code или Codex, и ИИ-программа ведёт вас по шагам. Платите только за сервер и сервисы, которыми пользуется бот. Самостоятельной работы здесь больше всего.</p>
+        </div>
+        <a class="btn btn-copy" href="#prompts">Перейти к промптам</a>
+      </li>
+      <li class="way">
+        <div>
+          <h3>Заниматься со мной индивидуально</h3>
+          <p>Проходим те же шаги вдвоём и настраиваем бота под ваши задачи. Вы понимаете, как он устроен, и дальше меняете его сами.</p>
+        </div>
+        <a class="btn btn-line" href="https://wa.me/971585391065">Написать мне в WhatsApp</a>
+      </li>
+      <li class="way">
+        <div>
+          <h3>Пройти курс «ИИ-визация»</h3>
+          <p>Подойдёт, если хотите учиться в группе и собирать ботов по программе курса. По моему промокоду <span class="promo">Антон</span> — скидка 25&nbsp;%. Кнопка откроет чат курса в Telegram с готовым сообщением о промокоде.</p>
+        </div>
+        <a class="btn btn-line" href="https://goo.su/DzTpR" rel="noopener">Записаться на курс по ссылке</a>
+      </li>
+      <li class="way">
+        <div>
+          <h3>Заказать у меня под ключ</h3>
+          <p>Я сам соберу и настрою ботов для вас. Вы оплачиваете сервер, сервисы и мою работу.</p>
+        </div>
+        <a class="btn btn-line" href="https://wa.me/971585391065">Написать мне в WhatsApp</a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="prompts wrap" id="prompts" aria-labelledby="prompts-title">
+    <h2 id="prompts-title">Промпты: соберите ботов сами</h2>
+    <p class="lead">Для каждого бота я написал промпт, с помощью которого вы сможете создать такой же бот для себя. Вставьте промпт в Claude Code или Codex — ИИ-программа проведёт вас по шагам.</p>
+    <p class="lead lead-second">Сначала один раз настройте рабочую среду — это первый промпт на странице. Потом начните с одного бота: с того, которому вы сможете поручить то дело, на которое у вас сейчас уходит больше всего времени.</p>
+
+    <ul class="chats" aria-label="Рабочая среда и шесть ботов">
+      <li><a href="#first"><span class="avatar avatar-first" aria-hidden="true">Р</span><span><span class="chat-name">Настройка рабочей среды</span><span class="chat-line">Нужна первой: защита, сервер и OpenClaw</span></span></a></li>
+      <li><a href="#bot-documents"><span class="avatar" aria-hidden="true">Д</span><span><span class="chat-name">Бот по документам</span><span class="chat-line">Хранит документы и находит их по словам из текста</span></span></a></li>
+      <li><a href="#bot-transcriber"><span class="avatar" aria-hidden="true">Т</span><span><span class="chat-name">Бот-транскрибатор</span><span class="chat-line">Переводит аудио и видео в текст и хранит расшифровки</span></span></a></li>
+      <li><a href="#bot-secretary"><span class="avatar" aria-hidden="true">С</span><span><span class="chat-name">Бот-секретарь</span><span class="chat-line">Назначает встречи в Zoom и присылает напоминания</span></span></a></li>
+      <li><a href="#bot-tasks"><span class="avatar" aria-hidden="true">З</span><span><span class="chat-name">Бот для задач</span><span class="chat-line">Ведёт список задач и помогает следить за сроками</span></span></a></li>
+      <li><a href="#bot-finance"><span class="avatar" aria-hidden="true">Ф</span><span><span class="chat-name">Финансовый бот</span><span class="chat-line">Считает расходы по категориям за любой период</span></span></a></li>
+      <li><a href="#bot-biohacker"><span class="avatar" aria-hidden="true">Б</span><span><span class="chat-name">ИИ-биохакер</span><span class="chat-line">Оценивает, сколько в еде витаминов и минералов</span></span></a></li>
+    </ul>
+
+    <ol class="steps">
+      <li>Откройте на компьютере <a href="https://code.claude.com/docs">Claude Code</a> или <a href="https://developers.openai.com/codex">Codex</a>.</li>
+      <li>Сначала — <a href="#first">рабочая среда</a>: скопируйте её промпт, вставьте в ИИ-программу и пройдите до конца.</li>
+      <li>Потом так же скопируйте и вставьте промпт нужного бота.</li>
+    </ol>
+    <div class="models">
+      <h3>Какую модель включить</h3>
+      <dl>
+        <div>
+          <dt>Claude Code</dt>
+          <dd>Fable 5.2 с уровнем Max. Max действует до конца разговора: в каждом новом включайте его заново.</dd>
+        </div>
+        <div>
+          <dt>Codex</dt>
+          <dd>GPT-6.3 Astra с уровнем Extra High.</dd>
+        </div>
+      </dl>
+      <p>Это мой совет для такой работы. Как переключить модель, ИИ-программа объяснит в начале. Если этой модели в вашем тарифе нет, берите самую сильную из доступных.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="first-title">
+    <div class="first" id="first">
+      <h2 id="first-title">Сначала настройте рабочую среду</h2>
+      <p>Промпты ботов рассчитаны на то, что рабочая среда уже настроена. Её настраивает один промпт: ИИ-программа поставит на компьютер защиту от разрушительных команд и общие правила работы для Claude Code и Codex, поможет арендовать сервер и установит на него OpenClaw с входом по подписке ChatGPT. На сервере боты и живут: им нужно отвечать круглые сутки.</p>
+      <p class="needs">Настраивается один раз и служит всем ботам. Платное: сервер от 6 долларов в месяц и подписка ChatGPT. Если вы уже прошли этот промпт на странице <a href="../prompts-reels/">промптов для Reels</a>, переходите к ботам.</p>
+      <div class="bar">
+        <button type="button" class="btn btn-copy" data-copy="server-text" data-status="server-status" disabled>Скопировать промпт</button>
+        <button type="button" class="btn-plain" data-show="server-box" aria-expanded="false" aria-controls="server-box">Показать текст</button>
+        <a class="btn-plain" href="../prompts-reels/prompt-server.txt" download="Рабочая среда и сервер.txt">Скачать текстовый файл</a>
+      </div>
+      <p class="status" id="server-status" role="status" aria-live="polite"></p>
+      <div class="prompt-box" id="server-box" hidden>
+        <pre class="prompt" id="server-text" data-src="../prompts-reels/prompt-server.txt"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="bots wrap" aria-labelledby="bots-title">
+    <h2 id="bots-title">Шесть ботов</h2>
+    <p>Когда рабочая среда настроена, выбирайте бота. Каждый промпт — отдельная работа на несколько вечеров. Боты друг от друга не зависят: можно собрать одного, а к остальным вернуться позже.</p>
+
+    <div class="rows">
+      <article class="bot" id="bot-documents">
+        <div class="bot-head"><span class="avatar" aria-hidden="true">Д</span><h3>Бот по документам</h3></div>
+        <div class="bot-text">
+          <p>Присылаю боту договор, скан или фото документа — он кладёт файл в мой архив на сервере и сам определяет название, дату и тип. Потом нахожу документ по слову из текста или по смыслу, задаю вопрос по его содержанию и получаю оригинал обратно в Telegram. В том же архиве лежат расшифровки и полные записи видеозвонков, которые я загружал в бот-транскрибатор. Копию архива бот каждый день кладёт на мой компьютер.</p>
+          <p>В паре с <a href="#bot-transcriber">транскрибатором</a>: всё, что я загружаю в транскрибатор, появляется и здесь — в течение десяти минут после расшифровки. Расшифровку можно найти по слову или по смыслу, а по кнопке получить текст и саму запись: до 50 МБ — файлом в Telegram, тяжелее — по ссылке на сутки. Без транскрибатора бот по документам работает полностью, только аудио и видео он не расшифровывает: записи загружают в транскрибатор.</p>
+          <p class="needs">Понадобится: <a href="#first">рабочая среда и сервер</a>, ключ Groq, ключ OpenAI или подписка ChatGPT. По желанию — Google Диск, Obsidian и бот-транскрибатор.</p>
+        </div>
+        <div class="bar">
+          <button type="button" class="btn btn-line" data-copy="documents-text" data-status="documents-status" disabled>Скопировать промпт</button>
+          <button type="button" class="btn-plain" data-show="documents-box" aria-expanded="false" aria-controls="documents-box">Показать текст</button>
+          <a class="btn-plain" href="prompt-documents.txt" download="Бот по документам.txt">Скачать текстовый файл</a>
+        </div>
+        <p class="status" id="documents-status" role="status" aria-live="polite"></p>
+        <div class="prompt-box" id="documents-box" hidden>
+          <pre class="prompt" id="documents-text" data-src="prompt-documents.txt"></pre>
+        </div>
+      </article>
+
+      <article class="bot" id="bot-transcriber">
+        <div class="bot-head"><span class="avatar" aria-hidden="true">Т</span><h3>Бот-транскрибатор</h3></div>
+        <div class="bot-text">
+          <p>Отправляю боту запись звонка, голосовое сообщение или видео — он превращает запись в текст и хранит её в архиве, где любую расшифровку можно найти по слову. По кнопке делает из неё резюме, чистовик, протокол, список задач и теги. Большие файлы загружаю через сайт, небольшие — прямо в Telegram.</p>
+          <p>В паре с <a href="#bot-documents">ботом по документам</a>: сам транскрибатор отдаёт назад только текст — расшифровку и обработки, в том числе файлом. Загруженную запись, аудио или видео, из него не скачать: её присылает бот по документам. Без бота по документам транскрибатор работает полностью, но скачать запись обратно будет нечем, пока вы не попросите ИИ-программу добавить на сайт такую кнопку. Чтобы связать ботов, в транскрибаторе на вопрос об исходных записях ответьте «хранить», а саму связь настройте из промпта бота по документам.</p>
+          <p class="needs">Понадобится: <a href="#first">рабочая среда и сервер</a>, домен для сайта, ключ Groq, ключ OpenAI или подписка ChatGPT.</p>
+        </div>
+        <div class="bar">
+          <button type="button" class="btn btn-line" data-copy="transcriber-text" data-status="transcriber-status" disabled>Скопировать промпт</button>
+          <button type="button" class="btn-plain" data-show="transcriber-box" aria-expanded="false" aria-controls="transcriber-box">Показать текст</button>
+          <a class="btn-plain" href="../prompts-reels/prompt-transcriber.txt" download="Бот-транскрибатор.txt">Скачать текстовый файл</a>
+        </div>
+        <p class="status" id="transcriber-status" role="status" aria-live="polite"></p>
+        <div class="prompt-box" id="transcriber-box" hidden>
+          <pre class="prompt" id="transcriber-text" data-src="../prompts-reels/prompt-transcriber.txt"></pre>
+        </div>
+      </article>
+
+      <article class="bot" id="bot-secretary">
+        <div class="bot-head"><span class="avatar" aria-hidden="true">С</span><h3>Бот-секретарь</h3></div>
+        <div class="bot-text">
+          <p>Говорю боту, с кем и когда встреча, — он вносит её в мой Google Календарь, создаёт ссылку на Zoom или Google Meet и отправляет собеседнику приглашение на почту. По запросу показывает расписание и свободные окна и предупреждает, если встречи пересекаются. Напоминает о встрече за сутки, за час и за пять минут.</p>
+          <p class="needs">Понадобится: <a href="#first">рабочая среда и сервер</a>, аккаунт Google с календарём, ключ Groq, ключ OpenAI или подписка ChatGPT. Zoom — по желанию.</p>
+        </div>
+        <div class="bar">
+          <button type="button" class="btn btn-line" data-copy="secretary-text" data-status="secretary-status" disabled>Скопировать промпт</button>
+          <button type="button" class="btn-plain" data-show="secretary-box" aria-expanded="false" aria-controls="secretary-box">Показать текст</button>
+          <a class="btn-plain" href="prompt-secretary.txt" download="Бот-секретарь.txt">Скачать текстовый файл</a>
+        </div>
+        <p class="status" id="secretary-status" role="status" aria-live="polite"></p>
+        <div class="prompt-box" id="secretary-box" hidden>
+          <pre class="prompt" id="secretary-text" data-src="prompt-secretary.txt"></pre>
+        </div>
+      </article>
+
+      <article class="bot" id="bot-tasks">
+        <div class="bot-head"><span class="avatar" aria-hidden="true">З</span><h3>Бот для задач</h3></div>
+        <div class="bot-text">
+          <p>Надиктовываю боту, что нужно сделать и к какому сроку, — он записывает задачу и показывает, как её понял. По запросу вижу, что нужно сделать сегодня и что просрочено; о сроке бот напоминает сам, а сделанное я отмечаю кнопкой. Бот рассчитан на одного человека: задачи я ставлю сам себе.</p>
+          <p class="needs">Понадобится: <a href="#first">рабочая среда и сервер</a>, ключ Groq, ключ OpenAI или подписка ChatGPT. Доска Trello — по желанию.</p>
+        </div>
+        <div class="bar">
+          <button type="button" class="btn btn-line" data-copy="tasks-text" data-status="tasks-status" disabled>Скопировать промпт</button>
+          <button type="button" class="btn-plain" data-show="tasks-box" aria-expanded="false" aria-controls="tasks-box">Показать текст</button>
+          <a class="btn-plain" href="prompt-tasks.txt" download="Бот для задач.txt">Скачать текстовый файл</a>
+        </div>
+        <p class="status" id="tasks-status" role="status" aria-live="polite"></p>
+        <div class="prompt-box" id="tasks-box" hidden>
+          <pre class="prompt" id="tasks-text" data-src="prompt-tasks.txt"></pre>
+        </div>
+      </article>
+
+      <article class="bot" id="bot-finance">
+        <div class="bot-head"><span class="avatar" aria-hidden="true">Ф</span><h3>Финансовый бот</h3></div>
+        <div class="bot-text">
+          <p>Отправляю боту фото чека, пишу или говорю, сколько и на что потратил. Он определяет сумму, валюту, дату и категорию и записывает трату в мою таблицу Google. За день, неделю, месяц или любой период показывает итоги по категориям и список трат, а раз в неделю сам присылает сводку.</p>
+          <p class="needs">Понадобится: <a href="#first">рабочая среда и сервер</a>, аккаунт Google, ключ Groq, ключ OpenAI или подписка ChatGPT, бесплатный ключ сервиса курсов валют.</p>
+        </div>
+        <div class="bar">
+          <button type="button" class="btn btn-line" data-copy="finance-text" data-status="finance-status" disabled>Скопировать промпт</button>
+          <button type="button" class="btn-plain" data-show="finance-box" aria-expanded="false" aria-controls="finance-box">Показать текст</button>
+          <a class="btn-plain" href="prompt-finance.txt" download="Финансовый бот.txt">Скачать текстовый файл</a>
+        </div>
+        <p class="status" id="finance-status" role="status" aria-live="polite"></p>
+        <div class="prompt-box" id="finance-box" hidden>
+          <pre class="prompt" id="finance-text" data-src="prompt-finance.txt"></pre>
+        </div>
+      </article>
+
+      <article class="bot" id="bot-biohacker">
+        <div class="bot-head"><span class="avatar" aria-hidden="true">Б</span><h3>ИИ-биохакер</h3></div>
+        <div class="bot-text">
+          <p>Отправляю боту фото еды или говорю, что съел, — он записывает каждое блюдо и оценивает калории, белки, жиры, углеводы, витамины и минералы за день, неделю или месяц. Утром рассказываю, как спал, и называю давление и пульс со своего тонометра: фитнес-браслет не нужен. Записываю план тренировок на неделю и тренировки, которые сделал. Я не врач: бот ведёт дневник и даёт оценки по записям, а не медицинские рекомендации.</p>
+          <p class="needs">Понадобится: <a href="#first">рабочая среда и сервер</a>, ключ Groq, ключ OpenAI или подписка ChatGPT. Модель должна понимать фото.</p>
+        </div>
+        <div class="bar">
+          <button type="button" class="btn btn-line" data-copy="biohacker-text" data-status="biohacker-status" disabled>Скопировать промпт</button>
+          <button type="button" class="btn-plain" data-show="biohacker-box" aria-expanded="false" aria-controls="biohacker-box">Показать текст</button>
+          <a class="btn-plain" href="prompt-biohacker.txt" download="ИИ-биохакер.txt">Скачать текстовый файл</a>
+        </div>
+        <p class="status" id="biohacker-status" role="status" aria-live="polite"></p>
+        <div class="prompt-box" id="biohacker-box" hidden>
+          <pre class="prompt" id="biohacker-text" data-src="prompt-biohacker.txt"></pre>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notes wrap" aria-label="Что важно знать">
+    <p>ИИ-программа будет выполнять команды на вашем компьютере и на сервере. Читайте, что она предлагает, и не соглашайтесь на то, чего не понимаете: спросите её, зачем это нужно.</p>
+    <p>Промпты написаны в декабре 2026 года по моим работающим ботам. Программы и цены меняются, поэтому ИИ-программа сверяет шаги с официальными страницами.</p>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <h2>Хотите, чтобы я помог?</h2>
+    <p>Напишите мне: проведу индивидуальный урок или соберу ботов для вас под ключ.</p>
+    <div class="contact">
+      <a class="btn btn-sun" href="https://wa.me/971585391065">Написать мне в WhatsApp</a>
+      <p class="phone">+971 58 539 10 65</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function byId(id) { return document.getElementById(id); }
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "0";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return fallbackCopy(text); }
+      );
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function say(el, message, isError) {
+    if (!el) { return; }
+    el.textContent = message;
+    el.classList.toggle("is-error", !!isError);
+  }
+
+  function selectAll(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  function setBox(box, open) {
+    box.hidden = !open;
+    var button = document.querySelector('[data-show="' + box.id + '"]');
+    if (button) {
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.textContent = open ? "Скрыть текст" : "Показать текст";
+    }
+  }
+
+  // Тексты промптов лежат отдельными файлами: загружаем их сразу,
+  // чтобы кнопка копировала из памяти, без ожидания.
+  Array.prototype.forEach.call(document.querySelectorAll("pre[data-src]"), function (pre) {
+    var button = document.querySelector('[data-copy="' + pre.id + '"]');
+    var status = byId(button.getAttribute("data-status"));
+    fetch(pre.getAttribute("data-src"), { cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) { throw new Error(String(response.status)); }
+        return response.text();
+      })
+      .then(function (text) {
+        pre.textContent = text.replace(/\s+$/, "");
+        pre.setAttribute("data-ready", "");
+        button.disabled = false;
+      })
+      .catch(function () {
+        say(status, "Текст промпта не загрузился. Обновите страницу или нажмите «Скачать текстовый файл».", true);
+      });
+  });
+
+  document.addEventListener("click", function (event) {
+    var copyButton = event.target.closest("[data-copy]");
+    if (copyButton) {
+      var source = byId(copyButton.getAttribute("data-copy"));
+      if (!source.hasAttribute("data-ready")) { return; }
+      var status = byId(copyButton.getAttribute("data-status"));
+      var label = copyButton.getAttribute("data-label") || copyButton.textContent;
+      copyButton.setAttribute("data-label", label);
+      copyText(source.textContent).then(function (ok) {
+        if (ok) {
+          copyButton.classList.add("is-done");
+          copyButton.textContent = "Скопировано";
+          say(status, "Промпт скопирован. Вставьте его в Claude Code или Codex и отправьте.", false);
+          window.setTimeout(function () {
+            copyButton.classList.remove("is-done");
+            copyButton.textContent = label;
+          }, 4000);
+        } else {
+          setBox(source.closest(".prompt-box"), true);
+          selectAll(source);
+          say(status, "Не получилось скопировать. Текст ниже выделен целиком: скопируйте его вручную.", true);
+        }
+      });
+      return;
+    }
+
+    var showButton = event.target.closest("[data-show]");
+    if (showButton) {
+      var box = byId(showButton.getAttribute("data-show"));
+      setBox(box, box.hidden);
+    }
+  });
+
+  var shareButton = byId("share-link");
+  if (shareButton) {
+    shareButton.addEventListener("click", function () {
+      var status = byId("share-status");
+      var url = window.location.href.split("#")[0];
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: url }).catch(function () {});
+        return;
+      }
+      copyText(url).then(function (ok) {
+        say(status, ok
+          ? "Ссылка скопирована. Отправьте её себе в заметки или в мессенджер."
+          : "Не получилось скопировать. Скопируйте адрес страницы из строки браузера.", !ok);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
